@@ -375,16 +375,18 @@ a { color: inherit; text-decoration: none; }
     .footer-badges { justify-content: center; width: 100%; margin-top: 8px; }
 
     /* 3D Canvas Restraint */
+    .anatomy-right { width: 100%; display: block; }
     .tank-3d-container {
+        width: 100%;
+        height: 400px;
         aspect-ratio: auto;
-        min-height: 350px;
-        /* Reorder above text in anatomy */
-        order: -1;
+        min-height: 400px;
     }
     
     /* Anatomy Flex Reverse to put Canvas Top */
     .anatomy-inner {
         display: flex;
         flex-direction: column-reverse;
+        gap: 32px;
     }
 }
