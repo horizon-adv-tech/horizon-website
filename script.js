@@ -1,355 +1,337 @@
-/**
- * HORIZON ADV TECH — "PREMIUM TITANIUM" JAVASCRIPT
- * Features: Three.js Procedural Tank, GSAP Parallax, Magnetic Cursor
- */
-
-'use strict';
-
-// Ensure GSAP plugins are ready
-if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-}
-
 /* ================================================================
-   1. CUSTOM MAGNETIC CURSOR
+   HORIZON ADV TECH — "PREMIUM TITANIUM" INTERACTIVITY
+   Powered by GSAP & Three.js Raw Primitives
    ================================================================ */
+
+// === 1. LENIS SMOOTH SCROLL ===
+const lenis = new Lenis({
+    duration: 1.5,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+});
+function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+gsap.registerPlugin(ScrollTrigger);
+
+// === 2. MAGNETIC CURSOR ===
 const cursorDot = document.getElementById('cursor-dot');
 const cursorRing = document.getElementById('cursor-ring');
-let mouseX = 0, mouseY = 0;
-let ringX = 0, ringY = 0;
 
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
+if (window.innerWidth >= 1025) {
+    window.addEventListener('mousemove', (e) => {
+        gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1, ease: 'power2.out' });
+        gsap.to(cursorRing, { x: e.clientX, y: e.clientY, duration: 0.4, ease: 'power2.out' });
+    });
 
-function animateCursor() {
-    ringX += (mouseX - ringX) * 0.15;
-    ringY += (mouseY - ringY) * 0.15;
-    if (cursorDot) {
-        cursorDot.style.left = `${mouseX}px`;
-        cursorDot.style.top = `${mouseY}px`;
-    }
-    if (cursorRing) {
-        cursorRing.style.left = `${ringX}px`;
-        cursorRing.style.top = `${ringY}px`;
-    }
-    requestAnimationFrame(animateCursor);
+    document.querySelectorAll('.magnetic').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            document.body.classList.add('cursor-hover');
+        });
+        el.addEventListener('mouseleave', () => {
+            document.body.classList.remove('cursor-hover');
+            gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
+        });
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const relX = e.clientX - rect.left - rect.width / 2;
+            const relY = e.clientY - rect.top - rect.height / 2;
+            gsap.to(el, { x: relX * 0.2, y: relY * 0.2, duration: 0.3, ease: 'power2.out' });
+        });
+    });
 }
-requestAnimationFrame(animateCursor);
 
-document.querySelectorAll('.magnetic').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => {
-        document.body.classList.remove('cursor-hover');
-        el.style.transform = '';
-    });
-    el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const pull = 0.2;
-        el.style.transform = `translate(${(e.clientX - cx) * pull}px, ${(e.clientY - cy) * pull}px)`;
-    });
-});
+// === 3. HERO FLUID SIMULATION (Raw Three.js) ===
+function initHeroFluid() {
+    const canvas = document.getElementById('hero-fluid-canvas');
+    if(!canvas) return;
 
-/* ================================================================
-   2. STICKY NAV
-   ================================================================ */
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
-}, { passive: true });
-
-/* ================================================================
-   3. THREE.JS PROCEDURAL 3D TANK
-   ================================================================ */
-function init3DTank() {
-    if (typeof THREE === 'undefined') return;
-    const canvas = document.getElementById('tank-canvas');
-    if (!canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-    camera.position.set(25, 20, 35);
-    camera.lookAt(0, 0, 0);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 100);
+    camera.position.set(0, 5, 5);
 
-    // Group to hold the entire tank assembly
-    const tankGroup = new THREE.Group();
-    scene.add(tankGroup);
-
-    // Materials - Titanium & Glass aesthetic
-    const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        metalness: 0.1,
-        roughness: 0.05,
-        transmission: 0.9, 
-        thickness: 0.5,
-        transparent: true,
-        opacity: 0.7
-    });
-
-    const solidMat = new THREE.MeshStandardMaterial({
-        color: 0xebebed,
-        metalness: 0.8,
-        roughness: 0.2
-    });
-
-    const accentMat = new THREE.MeshStandardMaterial({
-        color: 0x0066cc,
-        metalness: 0.5,
-        roughness: 0.1
-    });
-
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0x0066cc, transparent: true, opacity: 0.4 });
-    const edgeDarkMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.1 });
-
-    // Helper to add edges to geometry
-    function addEdges(mesh, material) {
-        const edges = new THREE.EdgesGeometry(mesh.geometry);
-        const line = new THREE.LineSegments(edges, material);
-        mesh.add(line);
-    }
-
-    // --- Sub-components ---
-    const coverGroup = new THREE.Group();
-    const chassisGroup = new THREE.Group();
-    const racksGroup = new THREE.Group();
-    const manifoldGroup = new THREE.Group();
-
-    tankGroup.add(coverGroup, chassisGroup, racksGroup, manifoldGroup);
-
-    // 1. Chassis (Glassy main body)
-    const chassisGeo = new THREE.BoxGeometry(20, 15, 12);
-    const chassisMesh = new THREE.Mesh(chassisGeo, glassMat);
-    chassisMesh.position.y = 0;
-    addEdges(chassisMesh, edgeDarkMat);
-    chassisGroup.add(chassisMesh);
-
-    // 2. Cover (Solid top)
-    const coverGeo = new THREE.BoxGeometry(21, 1.5, 13);
-    const coverMesh = new THREE.Mesh(coverGeo, solidMat);
-    coverMesh.position.y = 8.25;
-    addEdges(coverMesh, edgeMat);
-    coverGroup.add(coverMesh);
-
-    // 3. Racks (Inside chassis)
-    for (let i = 0; i < 4; i++) {
-        const rackGeo = new THREE.BoxGeometry(3, 12, 8);
-        const rackMesh = new THREE.Mesh(rackGeo, solidMat);
-        rackMesh.position.set(-6.5 + (i * 4.33), -1, 0);
-        addEdges(rackMesh, edgeMat);
-        
-        // Mock server blades inside rack
-        for(let j=0; j<8; j++) {
-            const bladeGeo = new THREE.BoxGeometry(2.8, 0.5, 7.8);
-            const bladeMesh = new THREE.Mesh(bladeGeo, accentMat);
-            bladeMesh.position.y = -5 + (j * 1.4);
-            rackMesh.add(bladeMesh);
-        }
-        racksGroup.add(rackMesh);
-    }
-
-    // 4. Manifold (Pipes at bottom)
-    const pipeGeo = new THREE.CylinderGeometry(0.8, 0.8, 18, 16);
-    pipeGeo.rotateZ(Math.PI / 2);
-    
-    const pipe1 = new THREE.Mesh(pipeGeo, accentMat);
-    pipe1.position.set(0, -6, 3);
-    addEdges(pipe1, edgeDarkMat);
-    manifoldGroup.add(pipe1);
-
-    const pipe2 = new THREE.Mesh(pipeGeo, accentMat);
-    pipe2.position.set(0, -6, -3);
-    addEdges(pipe2, edgeDarkMat);
-    manifoldGroup.add(pipe2);
-
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
-    dirLight.position.set(10, 20, 15);
+    const dirLight = new THREE.DirectionalLight(0x0066cc, 2);
+    dirLight.position.set(10, 10, 5);
     scene.add(dirLight);
 
-    const backLight = new THREE.DirectionalLight(0x0066cc, 1.2);
-    backLight.position.set(-10, 10, -15);
-    scene.add(backLight);
+    // Fluid Mesh
+    const geometry = new THREE.PlaneGeometry(50, 50, 60, 60);
+    const material = new THREE.MeshPhysicalMaterial({
+        color: 0xe0e5ed,
+        roughness: 0.1,
+        metalness: 0.1,
+        transmission: 0.9,
+        opacity: 1,
+        transparent: true,
+        clearcoat: 1
+    });
 
-    // Resize handler
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.rotation.x = -Math.PI / 2 + 0.2;
+    mesh.position.set(0, -2, -5);
+    scene.add(mesh);
+
+    const positions = geometry.attributes.position;
+    const initialZ = [];
+    for(let i=0; i<positions.count; i++) {
+        initialZ.push(positions.getZ(i));
+    }
+
+    let mouse = new THREE.Vector2(0,0);
+    let targetMouse = new THREE.Vector2(0,0);
+    window.addEventListener('mousemove', (e) => {
+        targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+        targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    const clock = new THREE.Clock();
+    
+    function animateFluid() {
+        requestAnimationFrame(animateFluid);
+        const t = clock.getElapsedTime();
+        
+        mouse.lerp(targetMouse, 0.05);
+
+        for (let i = 0; i < positions.count; i++) {
+            const x = positions.getX(i);
+            const y = positions.getY(i);
+            
+            const wave = Math.sin(x * 0.1 + t) * 0.5 + Math.cos(y * 0.1 + t) * 0.5;
+            const dist = Math.hypot(x - mouse.x * 20, y - mouse.y * 20);
+            const ripple = Math.max(0, 1 - dist / 5) * Math.sin(t * 5 - dist);
+            
+            positions.setZ(i, wave + ripple);
+        }
+        positions.needsUpdate = true;
+        renderer.render(scene, camera);
+    }
+    animateFluid();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+}
+initHeroFluid();
+
+// === 4. TELEMETRY COUNTERS GSAP ===
+function initCounters() {
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const decimals = parseInt(counter.getAttribute('data-decimals')) || 0;
+        
+        ScrollTrigger.create({
+            trigger: counter,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+                let startValue = 0;
+                // Special case for PUE
+                if(target === 1.05) startValue = 2.0;
+
+                let val = { num: startValue };
+                gsap.to(val, {
+                    num: target,
+                    duration: 2.5,
+                    ease: "power2.out",
+                    onUpdate: () => {
+                        counter.innerHTML = val.num.toFixed(decimals);
+                    }
+                });
+            }
+        });
+    });
+}
+initCounters();
+
+// === 5. PROCEDURAL EXPLODING 3D TANK MODEL ===
+function init3DTank() {
+    const container = document.querySelector('.tank-3d-container');
+    const canvas = document.getElementById('tank-canvas');
+    if(!canvas || !container) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    
+    // Setup Camera
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 1, 100);
+    camera.position.set(20, 15, 25);
+    camera.lookAt(0, 0, 0);
+
+    // Setup Lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+    scene.add(ambientLight);
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 2);
+    dirLight1.position.set(10, 20, 15);
+    scene.add(dirLight1);
+    const dirLight2 = new THREE.DirectionalLight(0x0066cc, 1);
+    dirLight2.position.set(-10, -10, -10);
+    scene.add(dirLight2);
+    
+    // Inner glow
+    const innerLight = new THREE.PointLight(0x00aaff, 2, 20);
+    innerLight.position.set(0, 0, 0);
+    scene.add(innerLight);
+
+    // Setup Premium Materials (Gunmetal/Dark Slate with Glowing Blue Fluid)
+    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x1e2229, metalness: 0.8, roughness: 0.2 });
+    const slateMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.4 });
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xc27a47, metalness: 1.0, roughness: 0.1 });
+    const fluidGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0ea5e9, metalness: 0.1, roughness: 0.1,
+        transmission: 0.9, thickness: 2, transparent: true, opacity: 0.8,
+        emissive: 0x0284c7, emissiveIntensity: 0.4
+    });
+
+    // Main Group
+    const engineGroup = new THREE.Group();
+    scene.add(engineGroup);
+
+    // 1. Top Cover
+    const topCover = new THREE.Group();
+    topCover.position.set(0, 4.25, 0);
+    const coverMesh = new THREE.Mesh(new THREE.BoxGeometry(14, 0.5, 8), titaniumMat);
+    const hingeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 12), slateMat);
+    hingeMesh.position.set(0, 0, -4.1);
+    hingeMesh.rotation.z = Math.PI / 2;
+    topCover.add(coverMesh, hingeMesh);
+    engineGroup.add(topCover);
+
+    // 2. Server Basket
+    const serverBasket = new THREE.Group();
+    const basketMesh = new THREE.Mesh(new THREE.BoxGeometry(12.5, 7.5, 6.5), slateMat);
+    serverBasket.add(basketMesh);
+    for(let i=0; i<6; i++) {
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.8, 7, 6), copperMat);
+        blade.position.set(-4.5 + i * 1.8, 0, 0);
+        serverBasket.add(blade);
+    }
+    engineGroup.add(serverBasket);
+
+    // 3. Exoskeleton Chassis
+    const chassis = new THREE.Group();
+    const mainBox = new THREE.Mesh(new THREE.BoxGeometry(13, 8, 7), fluidGlassMat);
+    
+    // Add blue wireframe edges to glass box
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(13, 8, 7));
+    const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x0066cc, transparent: true, opacity: 0.3 }));
+    mainBox.add(line);
+    
+    const rib1 = new THREE.Mesh(new THREE.BoxGeometry(14, 0.4, 8), titaniumMat);
+    rib1.position.set(0, -3.8, 0);
+    const rib2 = new THREE.Mesh(new THREE.BoxGeometry(14, 0.4, 8), titaniumMat);
+    rib2.position.set(0, 3.8, 0);
+    chassis.add(mainBox, rib1, rib2);
+    engineGroup.add(chassis);
+
+    // 4. Pipes
+    const pipes = new THREE.Group();
+    pipes.position.set(0, 0, 3.8);
+    const pipe1 = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 8), copperMat);
+    pipe1.position.set(-4, 0, 0);
+    const pipe2 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 4), copperMat);
+    pipe2.position.set(-2.5, -2, 0);
+    const pump = new THREE.Mesh(new THREE.BoxGeometry(3, 1.5, 2), slateMat);
+    pump.position.set(-3.25, -4, 0);
+    pipes.add(pipe1, pipe2, pump);
+    engineGroup.add(pipes);
+
+    // Resize Handler
     function resize() {
-        if (!canvas.parentElement) return;
-        const width = canvas.parentElement.clientWidth;
-        const height = canvas.parentElement.clientHeight;
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
+        if(!container) return;
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', resize);
     resize();
 
-    // Mouse Interaction (Drag to rotate)
-    let isDragging = false;
-    let prevMouseX = 0;
-    
-    canvas.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        prevMouseX = e.clientX;
-        document.body.style.cursor = 'grabbing';
-    });
-    
-    window.addEventListener('mouseup', () => {
-        isDragging = false;
-        document.body.style.cursor = 'none';
-    });
-    
-    window.addEventListener('mousemove', (e) => {
+    // Interaction & Animation Loop
+    let isDragging = false, previousMousePosition = { x: 0, y: 0 };
+    container.addEventListener('mousedown', () => isDragging = true);
+    document.addEventListener('mouseup', () => isDragging = false);
+    document.addEventListener('mousemove', (e) => {
         if (isDragging) {
-            const deltaX = e.clientX - prevMouseX;
-            tankGroup.rotation.y += deltaX * 0.01;
-            prevMouseX = e.clientX;
+            const deltaX = e.offsetX - previousMousePosition.x;
+            engineGroup.rotation.y += deltaX * 0.01;
         }
+        previousMousePosition = { x: e.offsetX, y: e.offsetY };
     });
 
-    // Auto rotation & Render Loop
-    function render() {
+    // Expose explosion progress state
+    let explProgress = 0;
+    
+    function animateTank() {
+        requestAnimationFrame(animateTank);
         if (!isDragging) {
-            tankGroup.rotation.y += 0.002;
+            engineGroup.rotation.y += 0.002;
         }
-        renderer.render(scene, camera);
-        requestAnimationFrame(render);
-    }
-    requestAnimationFrame(render);
 
-    // Expose groups for GSAP animations
-    window.tankParts = {
-        group: tankGroup,
-        cover: coverGroup,
-        chassis: chassisGroup,
-        racks: racksGroup,
-        manifold: manifoldGroup
-    };
+        // Apply explosion
+        topCover.position.y = 4.25 + (explProgress * 6);
+        serverBasket.position.y = explProgress * 3;
+        pipes.position.y = -explProgress * 2;
+
+        renderer.render(scene, camera);
+    }
+    animateTank();
+
+    // GSAP ScrollTrigger for Explosion
+    const steps = gsap.utils.toArray('.anatomy-step');
+    
+    ScrollTrigger.create({
+        trigger: ".anatomy-section",
+        start: "top 20%",
+        end: "bottom 80%",
+        scrub: true,
+        onUpdate: (self) => {
+            explProgress = self.progress;
+
+            // Highlight Steps
+            steps.forEach((step, i) => {
+                const threshold = (i + 1) / steps.length;
+                if (explProgress > threshold - 0.25 && explProgress < threshold + 0.1) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+    });
 }
 init3DTank();
 
-/* ================================================================
-   4. GSAP SCROLL ANIMATIONS & 3D TANK CONTROLLER
-   ================================================================ */
-function initGSAP() {
-    if (typeof gsap === 'undefined') return;
-
-    // ----- 3D Tank Scroll Interaction -----
-    const steps = document.querySelectorAll('.anatomy-step');
-    
-    // Create a base timeline for the tank explosion
-    if (window.tankParts) {
-        const { cover, racks, manifold } = window.tankParts;
-
-        // Reset positions
-        gsap.set(cover.position, { y: 0 });
-        gsap.set(racks.position, { y: 0 });
-        gsap.set(manifold.position, { y: 0 });
-
-        ScrollTrigger.create({
-            trigger: "#anatomy",
-            start: "top center",
-            end: "bottom center",
-            onUpdate: (self) => {
-                const progress = self.progress;
-                
-                // Determine active step based on progress
-                let activeIdx = 0;
-                if (progress > 0.25) activeIdx = 1;
-                if (progress > 0.5) activeIdx = 2;
-                if (progress > 0.75) activeIdx = 3;
-
-                steps.forEach((step, i) => {
-                    step.classList.toggle('active', i === activeIdx);
-                });
-
-                // "Explode" the model safely based on progress
-                // Cover lifts up
-                gsap.to(cover.position, { y: progress * 6, duration: 0.5, ease: "power2.out", overwrite: "auto" });
-                // Racks lift slightly
-                gsap.to(racks.position, { y: progress * 3, duration: 0.5, ease: "power2.out", overwrite: "auto" });
-                // Manifold drops
-                gsap.to(manifold.position, { y: -progress * 4, duration: 0.5, ease: "power2.out", overwrite: "auto" });
-            }
-        });
-    }
-
-    // ----- Standard GSAP Reveals -----
-    
-    // Bento Cards delayed appearance
-    gsap.fromTo('.bento-card', 
-        { y: 50, opacity: 0 }, 
-        { 
-            y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-            scrollTrigger: {
-                trigger: '.bento-grid',
-                start: 'top 80%'
-            }
-        }
-    );
-
-    // General Reveal Utility
-    const reveals = document.querySelectorAll('.reveal');
-    reveals.forEach(el => {
-        gsap.fromTo(el,
-            { y: 30, opacity: 0 },
-            {
-                y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 85%'
-                }
-            }
-        );
+// === 6. UI REVEALS & FORM ===
+gsap.utils.toArray('.reveal').forEach(elem => {
+    ScrollTrigger.create({
+        trigger: elem,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => elem.classList.add('active')
     });
-}
-// Init GSAP after a tiny delay so layout is complete
-setTimeout(initGSAP, 100);
+});
 
-/* ================================================================
-   5. FORM SUBMISSION HANDLER
-   ================================================================ */
-const form = document.getElementById('consultation-form');
-const status = document.getElementById('form-status');
-
-if (form && status) {
-    form.addEventListener('submit', async e => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        const origText = btn.innerHTML;
-        btn.innerHTML = `Sending... <span class="arrow-icon">↻</span>`;
-        btn.disabled = true;
-
-        try {
-            const res = await fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { Accept: 'application/json' },
-            });
-            if (res.ok) {
-                status.style.display = 'block';
-                status.textContent = 'Request Received. Our engineering team will contact you shortly.';
-                status.style.color = '#2e7d32';
-                status.style.background = '#e8f5e9';
-                form.reset();
-            } else {
-                throw new Error('server_error');
-            }
-        } catch {
-            status.style.display = 'block';
-            status.textContent = 'Connection failed. Please retry or email us directly.';
-            status.style.color = '#c62828';
-            status.style.background = '#ffebee';
-        } finally {
-            btn.innerHTML = origText;
-            btn.disabled = false;
+// === 7. NAVBAR GLASSMORPHISM SCROLL ===
+const navbar = document.getElementById('navbar');
+if(navbar) {
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
         }
     });
 }

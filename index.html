@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horizon Adv Tech Solutions | Precision Immersion Cooling</title>
+    <title>Horizon Adv Tech Solutions | Hyperscale Thermal Management</title>
     <meta name="description" content="Precision-engineered immersion cooling tanks for high-density data centers. Scaling the future of global thermal management.">
 
     <!-- Google Fonts -->
@@ -11,11 +11,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Lenis Smooth Scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="light-mode">
 
-    <!-- Subtle Grain Overlay for Cinematic Feel -->
+    <!-- Subtle Grain Overlay -->
     <div id="noise-overlay" aria-hidden="true"></div>
 
     <!-- Magnetic Custom Cursor -->
@@ -33,9 +36,9 @@
             </a>
 
             <ul class="nav-links" id="nav-links">
-                <li><a href="#capabilities" class="nav-link magnetic">Products</a></li>
+                <li><a href="#about" class="nav-link magnetic">Platform</a></li>
                 <li><a href="#anatomy" class="nav-link magnetic">Architecture</a></li>
-                <li><a href="#capabilities" class="nav-link magnetic">Fabrication</a></li>
+                <li><a href="#fabrication" class="nav-link magnetic">Fabrication</a></li>
                 <li><a href="#contact" class="nav-link magnetic">Support</a></li>
             </ul>
 
@@ -46,119 +49,152 @@
                     </svg>
                     EN
                 </div>
-                <a href="#contact" class="btn-primary expert-btn magnetic">Speak to an Expert</a>
+                <a href="#contact" class="btn-primary expert-btn magnetic">Talk to Engineering</a>
             </div>
         </div>
     </nav>
 
     <!-- ==================== HERO ==================== -->
     <header class="hero" id="hero">
-        <!-- Parallax Glass geometric background elements can go here via CSS/JS -->
-        <div class="hero-bg-shapes"></div>
+        <canvas id="hero-fluid-canvas"></canvas>
 
         <div class="hero-content">
             <div class="hero-badge reveal">
                 ISO 9001 &nbsp;·&nbsp; ASME Compliant &nbsp;·&nbsp; Tier-4 Ready
             </div>
             <h1 class="hero-title reveal">
-                <span class="hero-line">Titanium-Grade</span>
-                <span class="hero-line hero-accent">Immersion Cooling.</span>
+                Hyperscale Cooling.<br />
+                <span class="hero-accent">Zero Compromise.</span>
             </h1>
-            <p class="hero-sub reveal">Precision-engineered for high-density data centers. Scaling the future of global thermal management with uncompromised aesthetic and thermal performance.</p>
+            <p class="hero-sub reveal">
+                Transform your data center economics. Precision-engineered immersion cooling tanks for the world's most demanding compute loads.
+            </p>
             <div class="hero-buttons reveal">
-                <a href="#contact" class="btn-primary magnetic">Request Technical Specs</a>
-                <a href="#anatomy" class="btn-ghost magnetic">Explore Architecture <span class="arrow-icon">↗</span></a>
-            </div>
-            
-            <div class="hero-meta reveal">
-                <div class="hero-stat">
-                    <span class="meta-num">500+</span>
-                    <span class="meta-label">Deployments</span>
-                </div>
-                <div class="hero-divider"></div>
-                <div class="hero-stat">
-                    <span class="meta-num">150kW</span>
-                    <span class="meta-label">Max Capacity</span>
-                </div>
-                <div class="hero-divider"></div>
-                <div class="hero-stat">
-                    <span class="meta-num">0%</span>
-                    <span class="meta-label">Leak Rate</span>
-                </div>
+                <a href="#anatomy" class="btn-primary magnetic">View Architecture</a>
+                <a href="#contact" class="btn-ghost magnetic">Request Specs <span class="arrow-icon">↗</span></a>
             </div>
         </div>
     </header>
 
     <!-- ==================== INFINITE MARQUEE ==================== -->
-    <section class="trust-bar section-light">
+    <section class="trust-bar section-light border-y">
         <div class="marquee-wrapper">
             <div class="marquee-track" id="marquee-track">
-                <span class="marquee-item outline">DUG COOL</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item filled">BAC SYSTEMS</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item outline">ISO 9001</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item filled">ASME COMPLIANT</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item outline">TIER-4 READY</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item filled">KUANTAN MFG</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item outline">DUG COOL</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item filled">BAC SYSTEMS</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item outline">ISO 9001</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item filled">ASME COMPLIANT</span>
-                <span class="marquee-sep">·</span>
-                <span class="marquee-item outline">TIER-4 READY</span>
+                <!-- Group 1 -->
+                <span class="marquee-item outline">ISO 9001:2015</span><span class="marquee-sep">•</span>
+                <span class="marquee-item filled">ASHRAE COMPLIANT</span><span class="marquee-sep">•</span>
+                <span class="marquee-item outline">TIER-4 READY</span><span class="marquee-sep">•</span>
+                <span class="marquee-item filled">ISPM-15 GLOBAL EXPORT</span><span class="marquee-sep">•</span>
+                <!-- Group 2 (Duplicate for smooth infinite scroll) -->
+                <span class="marquee-item outline">ISO 9001:2015</span><span class="marquee-sep">•</span>
+                <span class="marquee-item filled">ASHRAE COMPLIANT</span><span class="marquee-sep">•</span>
+                <span class="marquee-item outline">TIER-4 READY</span><span class="marquee-sep">•</span>
+                <span class="marquee-item filled">ISPM-15 GLOBAL EXPORT</span><span class="marquee-sep">•</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TELEMETRY DASHBOARD ==================== -->
+    <section class="telemetry-section section-bg">
+        <div class="telemetry-inner">
+            <div class="telemetry-grid">
+                <div class="stat-card">
+                    <div class="stat-value"><span class="counter" data-target="1500" data-decimals="0">0</span><span class="stat-suffix">+</span></div>
+                    <div class="stat-label">Global Deployments</div>
+                </div>
+                <div class="stat-card featured border-tech">
+                    <div class="stat-value"><span class="counter" data-target="100" data-decimals="0">0</span><span class="stat-suffix">kW</span></div>
+                    <div class="stat-label">Max Capacity / Tank</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value"><span class="counter" data-target="0" data-decimals="1">100</span><span class="stat-suffix">%</span></div>
+                    <div class="stat-label">Hydrostatic Leak Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value"><span class="stat-suffix">~</span><span class="counter" data-target="1.05" data-decimals="2">2.00</span></div>
+                    <div class="stat-label">Power Usage Effectiveness</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ENGINEERING ==================== -->
+    <section id="about" class="about-section section-light">
+        <div class="about-inner">
+            <div class="about-text reveal">
+                <div class="section-tag">COMPANY CONTEXT</div>
+                <h2 class="about-title">Redefining Hyperscale <br><span class="text-accent">Thermal Management.</span></h2>
+                <p class="about-p">
+                    Operating since 2018, Horizon Adv Tech Solutions is redefining hyperscale thermal management. Our mission is to engineer infrastructure that drastically lowers Power Usage Effectiveness (PUE) while maintaining CPU and GPU performance at absolute peak levels.
+                </p>
+                <p class="about-p">
+                    By transitioning data centers to precision immersion cooling, we eliminate acoustic noise, reduce maintenance and troubleshooting times, and operate with zero water waste. We build safe, silent, and fiercely efficient environments for the world's most demanding compute loads.
+                </p>
+            </div>
+            
+            <div class="about-grid reveal">
+                <div class="glass-panel p-card focus-card magnetic">
+                    <h4 class="card-title">Scalable Architecture</h4>
+                    <p class="card-p">Tank sizes highly scalable up to 52 RU to accommodate massive custom deployments.</p>
+                </div>
+                <div class="glass-panel p-card magnetic">
+                    <h4 class="card-title">Heat Exchangers</h4>
+                    <p class="card-p">Single or double exchangers calibrated specifically to your demanding thermal loads.</p>
+                </div>
+                <div class="glass-panel p-card magnetic">
+                    <h4 class="card-title">Custom PDUs</h4>
+                    <p class="card-p">Fully customized Power Distribution Units integrating seamlessly into standard infrastructure.</p>
+                </div>
+                <div class="glass-panel p-card magnetic alert-card">
+                    <div class="alert-tag">DCIM Ready</div>
+                    <h4 class="card-title">Smart Automation</h4>
+                    <p class="card-p">Full automation algorithms integrating with Data Center Infrastructure Management.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ==================== SYSTEM ARCHITECTURE (3D MODEL) ==================== -->
-    <section id="anatomy" class="anatomy-section section-gray">
+    <section id="anatomy" class="anatomy-section section-bg">
         <div class="anatomy-inner">
-            <div class="anatomy-left reveal">
-                <div class="section-tag">ADVANCED ARCHITECTURE</div>
-                <h2 class="anatomy-title">Engineered to <br><span class="text-accent">Perfection</span></h2>
-                <p class="anatomy-sub">Interact with the parametric 3D model below. Our immersion tanks are built with aerospace-grade tolerances.</p>
+            
+            <div class="anatomy-left padding-block">
+                <div class="section-tag">PARAMETRIC 3D INTERACTIVE</div>
+                <h2 class="anatomy-title">Engineered to <br><span class="text-accent">Perfection.</span></h2>
+                <p class="anatomy-sub">
+                    Interact with the parametric 3D model. Our immersion tanks are built with aerospace-grade tolerances. Scroll to explore internal architecture.
+                </p>
 
                 <div class="anatomy-steps">
-                    <div class="anatomy-step active" data-target="cover">
-                        <div class="step-num">01</div>
+                    <div class="anatomy-step" id="step-01">
+                        <div class="step-num">01. Hermetic Cover</div>
                         <div class="step-content">
-                            <h4>Hermetic Top Cover</h4>
-                            <p>Precision-milled aluminum with double-gasket acoustic and vapor seals.</p>
+                            <p>Precision-milled aluminum top cover with double-gasket acoustic and vapor seals to absolutely guarantee zero dielectric loss.</p>
                         </div>
                     </div>
-                    <div class="anatomy-step" data-target="chassis">
-                        <div class="step-num">02</div>
+                    <div class="anatomy-step" id="step-02">
+                        <div class="step-num">02. 52-RU Basket</div>
                         <div class="step-content">
-                            <h4>316L Stainless Chassis</h4>
-                            <p>Laser-welded exoskeleton providing unmatched structural rigidity under 150kW loads.</p>
+                            <p>High-density submersion zone engineered for zero-cavitation fluid flow across extreme GPU and CPU architectures.</p>
                         </div>
                     </div>
-                    <div class="anatomy-step" data-target="racks">
-                        <div class="step-num">03</div>
+                    <div class="anatomy-step" id="step-03">
+                        <div class="step-num">03. Steel Chassis</div>
                         <div class="step-content">
-                            <h4>High-Density Racks</h4>
-                            <p>Submersion zone engineered for optimal fluid dynamics and zero-cavitation flow.</p>
+                            <p>High-grade mild steel exoskeleton. Laser-welded structural rigidity handling massive 150kW loads, finished with ISO-standard powder coating.</p>
                         </div>
                     </div>
-                    <div class="anatomy-step" data-target="manifold">
-                        <div class="step-num">04</div>
+                    <div class="anatomy-step" id="step-04">
+                        <div class="step-num">04. Fluid Manifold</div>
                         <div class="step-content">
-                            <h4>Fluid Manifold</h4>
-                            <p>Dual-redundant dielectric diffusion arrays ensuring laminar heat exchange.</p>
+                            <p>Recirculation array using neoprene seals with high-grade stainless steel, copper piping, and brass valves maximizing laminar heat exchange.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="anatomy-right reveal">
+            <!-- Sticky 3D Canvas -->
+            <div class="anatomy-right" id="3d-sticky-container">
                 <div class="tank-3d-container glass-panel">
                     <canvas id="tank-canvas"></canvas>
                     <div class="model-overlay">
@@ -170,70 +206,65 @@
     </section>
 
     <!-- ==================== CAPABILITIES BENTO ==================== -->
-    <section id="capabilities" class="capabilities-section section-light">
+    <section id="fabrication" class="capabilities-section section-light">
         <div class="capabilities-inner">
             <div class="section-header reveal">
-                <div class="section-tag">CORE COMPETENCIES</div>
-                <h2>Precision <br>Manufacturing</h2>
-                <p>From CAD to full-scale deployment, we control every micron.</p>
+                <div class="section-tag">FABRICATION & LOGISTICS</div>
+                <h2>Built to Absolute <span class="text-accent">Tolerances.</span></h2>
+                <p>Manufactured in Kuantan and Klang Valley, equipped to deliver 200 tanks per month.</p>
             </div>
 
             <div class="bento-grid">
-                <!-- Drafting -->
-                <div class="bento-card card-tall glass-panel reveal">
-                    <div class="bento-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3>Parametric Drafting</h3>
-                    <p>Fluid-dynamic simulations and structural FEA testing performed on every custom blueprint before a laser is fired.</p>
+                <!-- Drafting & Lasers -->
+                <div class="bento-card card-tall glass-panel reveal magnetic group">
+                    <div class="text-accent text-[10px] tracking-widest font-bold uppercase mb-2">Primary Equipment</div>
+                    <h3>CNC Lasers & 5-Axis Milling</h3>
+                    <p>From SolidWorks, AutoCAD, and Inventor models direct to state-of-the-art Trumpf and Amada laser cutters alongside 5-Axis CNC Milling to manufacture high-grade mild steel exoskeletons.</p>
                     <div class="weld-visual light-weld">
                         <div class="weld-line"></div><div class="weld-line"></div>
                     </div>
                 </div>
 
-                <!-- Mass Fab -->
-                <div class="bento-card card-wide glass-panel reveal" style="transition-delay: 0.1s;">
-                    <div class="bento-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-                        </svg>
+                <!-- TIG Welding -->
+                <div class="bento-card glass-panel reveal magnetic" style="transition-delay: 0.1s;">
+                    <h3>Robotic TIG Welding</h3>
+                    <p>Automated TIG & Laser Welding ensuring 0.2% initial failure rates. Rigorously validated by 1-Hour Hydrostatic Hold tests.</p>
+                </div>
+
+                <!-- Materials -->
+                <div class="bento-card glass-panel reveal magnetic" style="transition-delay: 0.2s;">
+                    <h3>Industrial Seals</h3>
+                    <p>Aerospace-grade Neoprene, Nitrile (NBR), and EPDM seals paired with stainless steel and copper piping arrays.</p>
+                </div>
+
+                <!-- Logistics -->
+                <div class="bento-card card-wide glass-panel reveal magnetic logistics-card" style="transition-delay: 0.3s;">
+                    <div>
+                        <div class="text-accent text-[10px] tracking-widest font-bold uppercase mb-2">Global Transit</div>
+                        <h3>ISPM-15 Certified Crating</h3>
+                        <p>Engineered for extreme secure transit. Tanks feature integrated forklift pockets, reinforced crane lifting lugs, and heavy-duty modular castor wheels. Remotely monitored via tilt sensors.</p>
                     </div>
-                    <h3>Mass Fabrication</h3>
-                    <p>High-volume robotic TIG welding pipelines combined with master craftsmen finishing ensures identical tolerances across deployments of 1 to 1000 units.</p>
-                </div>
-
-                <!-- Stats -->
-                <div class="bento-card bento-stat glass-panel reveal" style="transition-delay: 0.2s;">
-                    <div class="bento-stat-val">100<span>%</span></div>
-                    <div class="bento-stat-lbl">Hydrostatic Pass Rate</div>
-                </div>
-
-                <!-- Accreditations -->
-                <div class="bento-card bento-compliance glass-panel reveal" style="transition-delay: 0.3s;">
-                    <h3>Industrial Accreditations</h3>
-                    <ul class="clean-list">
-                        <li>ISO 9001:2015</li>
-                        <li>ASME Pressure Vessel Code</li>
-                        <li>Tier-4 DC Compatible</li>
-                    </ul>
+                    <div class="badge-blocks">
+                        <div class="badge-block">ISO</div>
+                        <div class="badge-block highlight">T4</div>
+                        <div class="badge-block">ISPM</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ==================== PREMIUM CONTACT ==================== -->
-    <section id="contact" class="contact-section section-gray">
+    <section id="contact" class="contact-section section-bg">
         <div class="contact-inner">
             <div class="contact-left reveal">
                 <div class="section-tag">ENTERPRISE INQUIRY</div>
-                <h2>Connect with <br>Engineering</h2>
-                <p>Submit your specifications for a comprehensive feasibility and volumetric analysis.</p>
+                <h2>Connect with <br><span class="text-accent">Engineering.</span></h2>
+                <p>Submit your specifications for a comprehensive feasibility and volumetric sizing analysis.</p>
                 
                 <div class="contact-meta-clean">
                     <div class="meta-item">
-                        <strong>Facility</strong> Kuantan High-Volume Center, MY
+                        <strong>Facilities</strong> Kuantan & Klang Valley, Malaysia
                     </div>
                     <div class="meta-item">
                         <strong>Email</strong> engineering@horizonadvtech.com
@@ -245,37 +276,33 @@
                 <form class="glass-form" action="https://formspree.io/f/mzdkeypn" method="POST" id="consultation-form">
                     <p id="form-status" style="display:none;" class="form-status-msg"></p>
 
-                    <div class="input-group">
-                        <label>Company Name</label>
-                        <input type="text" name="company" required placeholder="e.g. Baltimore Aircoil">
-                    </div>
-                    
                     <div class="input-row">
                         <div class="input-group">
-                            <label>Contact Name</label>
-                            <input type="text" name="name" required>
+                            <label>Company Name</label>
+                            <input type="text" name="company" required placeholder="e.g. Hyperscale Corp">
                         </div>
                         <div class="input-group">
                             <label>Corporate Email</label>
-                            <input type="email" name="email" required>
+                            <input type="email" name="email" required placeholder="name@company.com">
                         </div>
                     </div>
 
                     <div class="input-group">
-                        <label>Project Scope</label>
+                        <label>Thermal Load per Rack</label>
                         <select name="project-type">
-                            <option value="prototype">Rapid Prototyping</option>
-                            <option value="mass-fabrication">Mass Fabrication</option>
-                            <option value="custom">Custom Dimensions</option>
+                            <option value="sub-40">Less than 40 kW</option>
+                            <option value="40-80">40 kW - 80 kW</option>
+                            <option value="80-120">80 kW - 120 kW</option>
+                            <option value="120+">120 kW+ (Extreme High Density)</option>
                         </select>
                     </div>
 
                     <div class="input-group">
-                        <label>Technical Details</label>
-                        <textarea name="details" rows="4" required placeholder="Dimensions, thermal load requirements..."></textarea>
+                        <label>Technical Requirements</label>
+                        <textarea name="details" rows="5" required placeholder="Target PUE, delivery schedules, custom coloration..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn-primary form-submit magnetic">Submit Request <span class="arrow-icon">→</span></button>
+                    <button type="submit" class="btn-primary form-submit magnetic">Submit Specifications <span class="arrow-icon">→</span></button>
                 </form>
             </div>
         </div>
@@ -286,36 +313,36 @@
         <div class="footer-inner">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <div class="footer-logo">HORIZON <span>ADV TECH</span></div>
+                    <div class="footer-logo">HORIZON <span class="text-accent">ADV TECH</span></div>
                     <p>Precision-engineered infrastructure. Redefining thermal boundaries.</p>
                 </div>
                 <div class="footer-links-wrap">
                     <div class="footer-col">
-                        <h4>Solutions</h4>
-                        <a href="#">Prototyping</a>
-                        <a href="#">Fabrication</a>
-                        <a href="#">Analysis</a>
+                        <h4>Platform</h4>
+                        <a href="#about">Design</a>
+                        <a href="#anatomy">Architecture</a>
+                        <a href="#fabrication">Fabrication</a>
                     </div>
                     <div class="footer-col">
                         <h4>Company</h4>
                         <a href="#">About</a>
-                        <a href="#">Careers</a>
-                        <a href="#">Contact</a>
+                        <a href="#contact">Contact</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Horizon Adv Tech Solutions. All Rights Reserved.</p>
                 <div class="footer-badges">
-                    <span>ISO 9001</span>
+                    <span>ISO 9001:2015</span>
                     <span>ASME</span>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <!-- Using exact versions for stability -->
+    <!-- Scripts via CDN -->
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
